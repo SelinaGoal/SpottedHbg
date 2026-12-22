@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPOTTED HBG — Helsingborg, unfiltered</title>
+<style>
+:root{--ink:#171717;--muted:#777;--line:#e8e5e2;--paper:#f8f7f5;--pink:#e8b8c8;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{max-width:1120px;margin:auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font:900 25px Georgia,serif;letter-spacing:-1.5px}.logo span{color:#c987a0}
+nav{display:flex;gap:22px;align-items:center}nav a{font-size:12px;letter-spacing:1.3px;text-decoration:none;color:#555;text-transform:uppercase;cursor:pointer}
+nav a:hover{color:#b66e89}.btn{border:0;background:var(--ink);color:#fff;padding:12px 17px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer}
+.btn.pink{background:var(--pink);color:#241b1e}.btn.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hero{background:#171717;color:#fff;padding:65px 24px 58px;text-align:center}
+.kicker{font-size:10px;letter-spacing:3px;color:#d9a8b8;text-transform:uppercase}
+h1{font:normal clamp(48px,9vw,92px)/.95 Georgia,serif;letter-spacing:-4px;margin:17px 0}
+.hero p{color:#c7c3c2;font:italic 17px Georgia,serif;margin:15px 0 25px}
+.wrap{max-width:1120px;margin:0 auto;padding:36px 24px 70px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--ink);padding-bottom:13px;margin-bottom:22px}
+.sectionhead h2{font:normal 29px Georgia,serif;margin:0}.sectionhead small{font-size:10px;letter-spacing:1.8px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:35px}
+.post{background:#fff;border:1px solid var(--line);padding:24px;margin-bottom:15px}
+.meta{font-size:10px;letter-spacing:1.5px;color:#b2768c;text-transform:uppercase}
+.post h3{font:normal 27px Georgia,serif;margin:12px 0 9px}
+.post p{font-size:14px;line-height:1.7;color:#555;margin:0}
+.postfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:19px;padding-top:13px;color:#777;font-size:11px}
+.postfoot button{border:0;background:none;color:#777;cursor:pointer;font:inherit}
+aside{background:#fff;border:1px solid var(--line);padding:23px;height:max-content}
+aside h3{font:normal 23px Georgia,serif;margin:8px 0 10px}
+aside p{font-size:13px;line-height:1.6;color:#666}
+.rule{border-top:1px solid var(--line);margin:18px 0}
+.tag{display:inline-block;background:#f7edf1;color:#a45f79;padding:6px 9px;font-size:9px;letter-spacing:1.2px;text-transform:uppercase}
+form label{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin:15px 0 7px;color:#555}
+input,textarea,select{width:100%;padding:12px;border:1px solid #dedbd8;background:#fff;font:14px Arial;color:#222}
+textarea{min-height:120px;resize:vertical}
+.notice{font-size:11px;line-height:1.5;color:#777;background:#f8f5f3;padding:11px;margin:13px 0}
+.hidden{display:none!important}.page{display:none}.page.active{display:block}
+.profilebox{background:#fff;border:1px solid var(--line);padding:25px;max-width:650px}
+.profilebox h2{font:normal 30px Georgia,serif;margin-top:0}
+.comments{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+.comment{font-size:12px;color:#555;margin:8px 0}.comment b{color:#222}
+footer{background:#171717;color:#aaa;text-align:center;padding:30px;font:italic 14px Georgia,serif}
+@media(max-width:760px){.top{padding:14px 16px;flex-wrap:wrap}.logo{font-size:22px}nav{order:3;width:100%;justify-content:space-between;gap:8px}nav a{font-size:9px}.layout{grid-template-columns:1fr}.hero{padding:52px 18px}.wrap{padding:28px 16px 55px}.sectionhead h2{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="logo">SPOTTED <span>HBG.</span></div>
+  <nav><a onclick="showPage('feed')">The feed</a><a onclick="showPage('submit')">Send a tip</a><a onclick="showPage('profile')">My profile</a></nav>
+  <button class="btn" onclick="showPage('submit')">Submit anonymously ↗</button>
+</div></header>
+<section class="hero">
+  <div class="kicker">The city has eyes · Helsingborg</div>
+  <h1>SPOTTED HBG</h1>
+  <p>Your city. Your stories. Your front row seat.</p>
+  <button class="btn pink" onclick="showPage('submit')">Send us the tea</button>
+</section>
+<main class="wrap">
+<section id="feed" class="page active">
+  <div class="sectionhead"><div><small>THE LATEST</small><h2>Helsingborg, unfiltered.</h2></div><small>EST. 2026 · HBG</small></div>
+  <div class="layout"><div id="posts">
+    <article class="post"><span class="meta">SPOTTED · CENTRUM</span><h3>A little moment by the water.</h3><p>Two old friends caught up over coffee by the harbour. Sometimes the city writes its own little scenes.</p><div class="postfoot"><span>Posted by SPOTTED HBG</span><button onclick="like(this)">♡ <span>18</span> likes</button><button onclick="toggleComments(this)">Comments · 2</button></div><div class="comments hidden"><div class="comment"><b>Elin H.</b> Helsingborg looks good today ✨</div><div class="comment"><b>Vera</b> Need that coffee spot!</div><input placeholder="Write a comment (demo)"><button class="btn light" onclick="demoComment(this)">Comment</button></div></article>
+    <article class="post"><span class="meta">CITY NOTES · NORRA HAMNEN</span><h3>Golden hour hits different here.</h3><p>Consider this your reminder to take the long way home. Sundet understood the assignment.</p><div class="postfoot"><span>Posted by SPOTTED HBG</span><button onclick="like(this)">♡ <span>31</span> likes</button><button onclick="toggleComments(this)">Comments · 4</button></div><div class="comments hidden"><div class="comment"><b>Malte</b> Best place in town.</div><input placeholder="Write a comment (demo)"><button class="btn light" onclick="demoComment(this)">Comment</button></div></article>
+  </div>
+  <aside><span class="tag">A NOTE FROM THE EDITORS</span><h3>Seen something?</h3><p>Send your tip privately. Every submission is reviewed before anything appears on the public feed.</p><button class="btn" style="width:100%" onclick="showPage('submit')">Send an anonymous tip</button><div class="rule"></div><span class="meta">THE HOUSE RULES</span><p>Keep it kind. No doxxing, private details, targeted rumours or identifying posts about private individuals. Tips may be edited or declined.</p></aside>
+  </div>
+</section>
+<section id="submit" class="page">
+  <div class="sectionhead"><div><small>THE TIP LINE</small><h2>Send us the tea.</h2></div><small>PRIVATE SUBMISSION</small></div>
+  <div class="profilebox"><p style="color:#666;line-height:1.6">Your tip goes to the SPOTTED HBG editorial inbox. Your name will not appear with a published post.</p>
+  <form id="tipForm"><label>Category</label><select id="category"><option>Spotted</option><option>City life</option><option>Events</option><option>Local recommendation</option></select><label>Where in Helsingborg?</label><input id="place" placeholder="e.g. Norra hamnen"><label>Your tip</label><textarea id="tip" required placeholder="Tell us what happened..."></textarea><div class="notice">Please don't include full names, contact details, private addresses, photos taken without consent, or allegations about identifiable people. Submissions are reviewed before publication.</div><button class="btn" type="submit">Send tip privately ↗</button></form><p id="tipResult" class="hidden"></p></div>
+</section>
+<section id="profile" class="page">
+  <div class="sectionhead"><div><small>JOIN THE COMMUNITY</small><h2>Your HBG profile.</h2></div><small>MEMBER SPACE</small></div>
+  <div class="profilebox"><h2>Create your profile</h2><p style="color:#666;font-size:13px;line-height:1.6">Choose the name and profile details other members will see when you comment. This prototype does not create a real account yet.</p><form id="profileForm"><label>Display name</label><input id="displayName" required placeholder="Your name"><label>Profile photo (optional)</label><input type="file" accept="image/*"><label>Short bio (optional)</label><input placeholder="A little about you"><button class="btn" type="submit">Preview profile</button></form><div id="profileResult" class="notice hidden"></div></div>
+</section>
+<section id="admin" class="page">
+  <div class="sectionhead"><div><small>EDITORIAL DESK</small><h2>Submission inbox.</h2></div><small>DEMO ADMIN VIEW</small></div>
+  <div id="inbox" class="profilebox"><p style="color:#777">No new submissions in this demo.</p></div>
+</section>
+</main>
+<footer>SPOTTED HBG · Helsingborg, Sweden<br><span style="font-size:10px;letter-spacing:2px">XOXO — THE EDITORS</span></footer>
+<script>
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function like(btn){let s=btn.querySelector('span');s.textContent=Number(s.textContent)+1;btn.style.color='#b66e89'}
+function toggleComments(btn){btn.parentElement.nextElementSibling.classList.toggle('hidden')}
+function demoComment(btn){let input=btn.previousElementSibling;if(!input.value.trim())return;let c=document.createElement('div');c.className='comment';let b=document.createElement('b');b.textContent='Guest: ';c.append(b,document.createTextNode(input.value));btn.parentElement.insertBefore(c,input);input.value=''}
+const tips=[];
+document.getElementById('tipForm').addEventListener('submit',e=>{e.preventDefault();let t={category:category.value,place:place.value,tip:document.getElementById('tip').value};tips.push(t);let r=document.getElementById('tipResult');r.classList.remove('hidden');r.textContent='Thank you — your tip has been added to the demo editorial inbox. It is not published automatically.';document.getElementById('tipForm').reset();let inbox=document.getElementById('inbox');inbox.innerHTML='';tips.forEach((x,i)=>{let d=document.createElement('div');d.className='post';let h=document.createElement('h3');h.textContent=x.category+' · '+(x.place||'Helsingborg');let p=document.createElement('p');p.textContent=x.tip;let b=document.createElement('button');b.className='btn';b.textContent='Approve (demo)';b.onclick=()=>{b.textContent='Reviewed — not published';b.disabled=true};d.append(h,p,b);inbox.append(d)})});
+document.getElementById('profileForm').addEventListener('submit',e=>{e.preventDefault();let r=document.getElementById('profileResult');r.classList.remove('hidden');r.textContent='Profile preview: '+document.getElementById('displayName').value+' — account creation will be connected in the live version.'});
+</script>
+</body></html>
